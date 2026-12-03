@@ -1,0 +1,33 @@
+# Raw and derived data are NOT redistributed. See README, "Data availability".
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# The committed demo sample IS tracked - it is what the public deployment
+# serves. See make_demo_data.py for how it is built and why it is uniform.
+!data/demo/
+!data/demo/*.parquet
+
+# Trained artifacts are rebuildable via train.py
+models/*.joblib
+models/*.json
+
+# Generated outputs
+reports/figures/*.png
+reports/results/*.log
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+
+# Local only: per-clinic price premiums name real clinics; publish.ps1 is a one-off helper
+reports/results/clinic_profiles.csv
+publish.ps1

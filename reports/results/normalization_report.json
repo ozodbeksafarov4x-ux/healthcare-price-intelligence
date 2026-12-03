@@ -1,0 +1,144 @@
+{
+  "vocabulary": {
+    "distinct_service_normalized": 62644,
+    "distinct_service_canonical": 61726,
+    "distinct_canonical_ids": 58426,
+    "distinct_families": 13780
+  },
+  "primary_structure": {
+    "service_normalized": {
+      "label": "service_normalized (before)",
+      "rows": 76673,
+      "unique": 45267,
+      "n_eq_1": 35535,
+      "n_ge_2": 9732,
+      "n_ge_5": 1909,
+      "n_ge_10": 607,
+      "n_ge_20": 227,
+      "n_ge_50": 50,
+      "n_ge_100": 0,
+      "pct_singleton_services": 78.5,
+      "rows_in_repeated": 41138,
+      "pct_rows_repeated": 53.65,
+      "rows_ge_10": 13554,
+      "pct_rows_ge_10": 17.68
+    },
+    "service_canonical": {
+      "label": "service_canonical (after text rules)",
+      "rows": 76673,
+      "unique": 44530,
+      "n_eq_1": 34725,
+      "n_ge_2": 9805,
+      "n_ge_5": 1938,
+      "n_ge_10": 628,
+      "n_ge_20": 239,
+      "n_ge_50": 51,
+      "n_ge_100": 1,
+      "pct_singleton_services": 77.98,
+      "rows_in_repeated": 41948,
+      "pct_rows_repeated": 54.71,
+      "rows_ge_10": 14134,
+      "pct_rows_ge_10": 18.43
+    },
+    "service_canonical_id": {
+      "label": "service_canonical_id (after fuzzy)",
+      "rows": 76673,
+      "unique": 42123,
+      "n_eq_1": 32164,
+      "n_ge_2": 9959,
+      "n_ge_5": 2139,
+      "n_ge_10": 721,
+      "n_ge_20": 265,
+      "n_ge_50": 57,
+      "n_ge_100": 1,
+      "pct_singleton_services": 76.36,
+      "rows_in_repeated": 44509,
+      "pct_rows_repeated": 58.05,
+      "rows_ge_10": 16025,
+      "pct_rows_ge_10": 20.9
+    },
+    "service_family": {
+      "label": "service_family (hierarchical)",
+      "rows": 76673,
+      "unique": 10079,
+      "n_eq_1": 5124,
+      "n_ge_2": 4955,
+      "n_ge_5": 2123,
+      "n_ge_10": 1185,
+      "n_ge_20": 654,
+      "n_ge_50": 287,
+      "n_ge_100": 125,
+      "pct_singleton_services": 50.84,
+      "rows_in_repeated": 71549,
+      "pct_rows_repeated": 93.32,
+      "rows_ge_10": 58175,
+      "pct_rows_ge_10": 75.87
+    }
+  },
+  "match_confidence": {
+    "exact": 68934,
+    "high": 6702,
+    "medium": 1037
+  },
+  "attribute_prevalence": {
+    "attr_contrast": 679,
+    "attr_anesthesia": 484,
+    "attr_child": 416,
+    "attr_repeat_visit": 140,
+    "attr_primary_visit": 144,
+    "attr_bilateral": 122,
+    "attr_unilateral": 240,
+    "attr_package": 2184,
+    "attr_urgent": 662,
+    "attr_surgery": 2193,
+    "attr_laparoscopic": 332,
+    "attr_consultation": 387,
+    "attr_quantitative": 984,
+    "attr_home_visit": 59,
+    "attr_has_parens": 31179,
+    "attr_has_digits": 18381,
+    "attr_is_latin": 7642
+  },
+  "largest_clusters": [
+    {
+      "representative": "билирубин общий,прямой,непрямой",
+      "n_merged": 9,
+      "members": "билирубин (общий,прямой,непрямой) | билирубин (общий, прямой, непраямой) | билирубин (общий, прямой, непрямой) | билирубин.(общий прямой непрямой)"
+    },
+    {
+      "representative": "мрт головного мозга+гипофиз",
+      "n_merged": 8,
+      "members": "мрт головного мозга + гипофиз | мрт головного мозга + мрт гипофиза | мрт головного мозга (гипофиз) | мрт головного мозга + гипофиза"
+    },
+    {
+      "representative": "группа крови резус фактор",
+      "n_merged": 7,
+      "members": "группа крови-резус фактор | группа крови - резус фактор | группа крови, резус-фактор | группа крови + резус фактор"
+    },
+    {
+      "representative": "узи фолликулометрия трансвагинально",
+      "n_merged": 6,
+      "members": "узи фолликулометрия (трансвагинально) | узи фолликулометрия-трансвагинальный | узи фолликулометрия (трансвагинальная) | узи фолликулометрия (трансвагинальное)"
+    },
+    {
+      "representative": "17 он прогестерон",
+      "n_merged": 6,
+      "members": "17-он прогестерон | 17-он-прогестерон | 17- он прогестерон | 17 - он - прогестерон"
+    },
+    {
+      "representative": "т3 трийодтиронин свободный",
+      "n_merged": 6,
+      "members": "трийодтиронин свободный т3 | трийодтиронин т3 свободный | т3 (трийодтиронин) свободный | трийодтиронин (т3) свободный"
+    },
+    {
+      "representative": "лг (лютеинизирующий гормон lh)",
+      "n_merged": 6,
+      "members": "лютеинизирующий гормон лг (lh) | лг лютеинизирующий гормон (lh) | лютеинизирующий гормон (лг, lh) | лютеинизирующий гормон (лг) [ lh ]"
+    },
+    {
+      "representative": "волчаночный антикоагулянт la-1 скрининг",
+      "n_merged": 6,
+      "members": "волчаночный антикоагулянт-скрининг (la-1) | волчаночный антикоагулянт - скрининг (la-1) | волчаночный антикоагулянт-скрининг la-1 | волчаночный антикоагулянт-скрининг (la 1)"
+    }
+  ]
+}

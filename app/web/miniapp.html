@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Price Intelligence</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#101828; --muted:#667085; --line:#e4e7ec;
+    --card:#ffffff; --accent:#3538cd; --accent-soft:#eef4ff;
+    --ok-bg:#ecfdf3; --ok-fg:#067647; --ok-line:#abefc6;
+    --warn-bg:#fffaeb; --warn-fg:#b54708; --warn-line:#fedf89;
+    --bad-bg:#fef3f2; --bad-fg:#b42318; --bad-line:#fecdca;
+    --radius:14px;
+  }
+  body.tg-dark{
+    --bg:#17181c; --fg:#f2f4f7; --muted:#98a2b3; --line:#2a2d35;
+    --card:#1f2127; --accent:#8098f9; --accent-soft:#232a45;
+    --ok-bg:#0d2a1b; --ok-fg:#75e0a7; --ok-line:#1f5236;
+    --warn-bg:#2e2408; --warn-fg:#fec84b; --warn-line:#5a4310;
+    --bad-bg:#2e1310; --bad-fg:#fda29b; --bad-line:#5c2220;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:16px 14px 40px;
+  }
+  h1{font-size:1.22rem;margin:0 0 2px;letter-spacing:-.015em}
+  .sub{color:var(--muted);font-size:.82rem;margin-bottom:16px}
+  .tabs{display:flex;gap:6px;background:var(--accent-soft);padding:4px;
+        border-radius:11px;margin-bottom:16px}
+  .tab{flex:1;text-align:center;padding:8px 6px;border-radius:8px;font-size:.85rem;
+       font-weight:600;color:var(--muted);cursor:pointer;border:none;background:none}
+  .tab.on{background:var(--card);color:var(--fg);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+  label{display:block;font-size:.76rem;font-weight:650;text-transform:uppercase;
+        letter-spacing:.05em;color:var(--muted);margin:12px 0 5px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--fg);font-size:15px;
+    font-family:inherit}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;
+    border-color:transparent}
+  button.go{width:100%;margin-top:18px;padding:13px;border:none;border-radius:11px;
+    background:var(--accent);color:#fff;font-size:15px;font-weight:650;cursor:pointer}
+  button.go:disabled{opacity:.55}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        padding:15px 16px;margin-top:12px}
+  .big{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;margin:2px 0}
+  .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;
+       color:var(--muted);font-weight:650}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .grid .card{margin:0}
+  .grid .big{font-size:1.05rem}
+  .pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:.75rem;
+        font-weight:700;letter-spacing:.03em}
+  .p-typical{background:var(--ok-bg);color:var(--ok-fg);border:1px solid var(--ok-line)}
+  .p-somewhat_unusual{background:var(--warn-bg);color:var(--warn-fg);border:1px solid var(--warn-line)}
+  .p-unusual,.p-highly_unusual{background:var(--bad-bg);color:var(--bad-fg);border:1px solid var(--bad-line)}
+  .note{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.45}
+  .bar{height:7px;border-radius:4px;background:var(--line);position:relative;
+       margin:14px 0 6px;overflow:visible}
+  .bar .rng{position:absolute;height:100%;background:var(--accent);opacity:.28;
+            border-radius:4px}
+  .bar .mk{position:absolute;top:-4px;width:3px;height:15px;border-radius:2px;
+           background:var(--fg)}
+  .bar .ac{position:absolute;top:-6px;width:3px;height:19px;border-radius:2px;
+           background:var(--bad-fg)}
+  .scale{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
+  .err{background:var(--bad-bg);color:var(--bad-fg);border:1px solid var(--bad-line);
+       padding:11px 13px;border-radius:10px;margin-top:12px;font-size:.85rem}
+  .hidden{display:none}
+  .spin{text-align:center;padding:26px;color:var(--muted);font-size:.88rem}
+  datalist{position:absolute}
+</style>
+</head>
+<body>
+<h1>Healthcare Price Intelligence</h1>
+<div class="sub" id="subtitle">Expected prices from published Uzbek price lists</div>
+
+<div class="tabs">
+  <button class="tab on" data-tab="estimate">Estimate</button>
+  <button class="tab" data-tab="check">Check a price</button>
+</div>
+
+<div id="form">
+  <label for="service">Service</label>
+  <input id="service" list="svc" autocomplete="off" placeholder="УЗИ щитовидной железы">
+  <datalist id="svc"></datalist>
+
+  <label for="region">Region</label>
+  <select id="region"></select>
+
+  <div id="priceWrap" class="hidden">
+    <label for="actual">Quoted price (UZS)</label>
+    <input id="actual" type="number" inputmode="numeric" placeholder="950000">
+  </div>
+
+  <button class="go" id="run">Get estimate</button>
+</div>
+
+<div id="out"></div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready(); tg.expand();
+  if (tg.colorScheme === 'dark') document.body.classList.add('tg-dark');
+  tg.onEvent('themeChanged', () =>
+    document.body.classList.toggle('tg-dark', tg.colorScheme === 'dark'));
+}
+
+const API = location.origin;
+let mode = 'estimate';
+
+const fmt = v => (v === null || v === undefined || !isFinite(v))
+  ? '—' : Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ') + ' UZS';
+
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  mode = t.dataset.tab;
+  document.getElementById('priceWrap').classList.toggle('hidden', mode !== 'check');
+  document.getElementById('run').textContent =
+    mode === 'check' ? 'Check this price' : 'Get estimate';
+  document.getElementById('out').innerHTML = '';
+});
+
+async function loadMeta() {
+  try {
+    const m = await (await fetch(API + '/meta')).json();
+    const sel = document.getElementById('region');
+    sel.innerHTML = m.regions.map(r =>
+      `<option ${r.includes('Ташкент') ? 'selected' : ''}>${r}</option>`).join('');
+    document.getElementById('subtitle').textContent =
+      `${(m.rows || 0).toLocaleString('ru-RU').replace(/,/g, ' ')} published prices · ` +
+      `${m.n_clinics} clinics`;
+  } catch (e) {
+    document.getElementById('out').innerHTML =
+      `<div class="err">Cannot reach the service. ${e}</div>`;
+  }
+}
+
+let acTimer;
+document.getElementById('service').addEventListener('input', e => {
+  clearTimeout(acTimer);
+  const q = e.target.value.trim();
+  if (q.length < 3) return;
+  acTimer = setTimeout(async () => {
+    try {
+      const r = await (await fetch(
+        `${API}/services/search?q=${encodeURIComponent(q)}&limit=10`)).json();
+      document.getElementById('svc').innerHTML =
+        r.results.map(s => `<option value="${s.replace(/"/g, '&quot;')}">`).join('');
+    } catch (_) {}
+  }, 220);
+});
+
+function rangeBar(lo, hi, expected, actual) {
+  const vals = [lo, hi, expected].concat(actual ? [actual] : []);
+  const min = Math.min(...vals) * 0.9, max = Math.max(...vals) * 1.1;
+  const pct = v => ((v - min) / (max - min) * 100).toFixed(1);
+  return `<div class="bar">
+      <div class="rng" style="left:${pct(lo)}%;width:${pct(hi) - pct(lo)}%"></div>
+      <div class="mk" style="left:${pct(expected)}%"></div>
+      ${actual ? `<div class="ac" style="left:${pct(actual)}%"></div>` : ''}
+    </div>
+    <div class="scale"><span>${fmt(lo)}</span><span>${fmt(hi)}</span></div>`;
+}
+
+function renderEstimate(e) {
+  const lowConf = ['low', 'very_low'].includes(e.confidence);
+  return `<div class="card">
+      <div class="lbl">Expected price</div>
+      <div class="big">${fmt(e.expected_price)}</div>
+      ${rangeBar(e.range_low, e.range_high, e.expected_price)}
+      <div class="note">The shaded band is the
+        ${Math.round(e.interval_level * 100)}% market range; the marker is the
+        expected price.</div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Market median</div>
+        <div class="big">${fmt(e.market_median)}</div></div>
+      <div class="card"><div class="lbl">Comparable listings</div>
+        <div class="big">${e.comparable_observations}</div></div>
+    </div>
+    ${lowConf ? `<div class="err">Limited supporting data
+      (${e.comparable_observations} comparable listings). Indicative only.</div>` : ''}
+    <div class="note">Describes published price lists, not amounts actually paid.
+      Not medical or financial advice.</div>`;
+}
+
+function renderCheck(r) {
+  const e = r.estimate, sign = r.pct_deviation >= 0 ? '+' : '';
+  return `<div class="card">
+      <div class="lbl">Assessment</div>
+      <div style="margin:8px 0 4px">
+        <span class="pill p-${r.assessment}">
+          ${r.assessment.replace(/_/g, ' ').toUpperCase()}</span></div>
+      ${rangeBar(e.range_low, e.range_high, e.expected_price, r.actual_price)}
+      <div class="note">${r.interpretation}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="lbl">Quoted</div>
+        <div class="big">${fmt(r.actual_price)}</div></div>
+      <div class="card"><div class="lbl">Expected</div>
+        <div class="big">${fmt(e.expected_price)}</div></div>
+      <div class="card"><div class="lbl">Difference</div>
+        <div class="big">${sign}${r.pct_deviation.toFixed(0)}%</div></div>
+      <div class="card"><div class="lbl">Anomaly score</div>
+        <div class="big">${r.anomaly_score >= 0 ? '+' : ''}${r.anomaly_score.toFixed(2)}σ</div></div>
+    </div>
+    <div class="note">An unusual price is a statistical observation, not evidence of
+      overcharging. Equipment, specialist experience and bundled services are not
+      recorded in the data.</div>`;
+}
+
+document.getElementById('run').onclick = async () => {
+  const service = document.getElementById('service').value.trim();
+  const region = document.getElementById('region').value;
+  const out = document.getElementById('out');
+  const btn = document.getElementById('run');
+  if (!service) { out.innerHTML = '<div class="err">Enter a service name.</div>'; return; }
+
+  const body = { service, region };
+  let path = '/estimate';
+  if (mode === 'check') {
+    const a = parseFloat(document.getElementById('actual').value);
+    if (!a || a <= 0) {
+      out.innerHTML = '<div class="err">Enter the quoted price.</div>'; return;
+    }
+    body.actual_price = a; path = '/check';
+  }
+
+  btn.disabled = true;
+  out.innerHTML = '<div class="spin">Calculating…</div>';
+  try {
+    const res = await fetch(API + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    out.innerHTML = mode === 'check' ? renderCheck(data) : renderEstimate(data);
+    tg?.HapticFeedback?.notificationOccurred('success');
+  } catch (err) {
+    out.innerHTML = `<div class="err">${err.message || err}</div>`;
+    tg?.HapticFeedback?.notificationOccurred('error');
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+loadMeta();
+</script>
+</body>
+</html>

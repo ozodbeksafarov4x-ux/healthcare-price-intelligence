@@ -1,0 +1,312 @@
+{
+  "sources": {
+    "med24": {
+      "rows_after_reshape": 105639,
+      "price_available": 76933,
+      "price_unavailable": 28706,
+      "unavailable_breakdown": {
+        "price_on_request": 28658,
+        "zero_placeholder": 48
+      },
+      "suspicious": 81,
+      "suspicion_breakdown": {
+        "zero_placeholder": 48,
+        "implausibly_low": 33
+      },
+      "review_flags": {
+        "high_value": 91
+      },
+      "repeat_listings": 732,
+      "lower_bound": 228,
+      "unique_services_normalized": 61191,
+      "clinics": 620,
+      "regions": 9,
+      "price_tiers": {
+        "standard": 105639
+      }
+    },
+    "mtm": {
+      "rows_after_reshape": 732,
+      "price_available": 728,
+      "price_unavailable": 4,
+      "unavailable_breakdown": {
+        "zero_placeholder": 4
+      },
+      "suspicious": 6,
+      "suspicion_breakdown": {
+        "zero_placeholder": 4,
+        "tier_ratio_anomaly": 2
+      },
+      "review_flags": {},
+      "repeat_listings": 4,
+      "lower_bound": 0,
+      "unique_services_normalized": 364,
+      "clinics": 1,
+      "regions": 0,
+      "price_tiers": {
+        "resident": 366,
+        "non_resident": 366
+      }
+    },
+    "bmtm": {
+      "rows_after_reshape": 2844,
+      "price_available": 2844,
+      "price_unavailable": 0,
+      "unavailable_breakdown": {},
+      "suspicious": 4,
+      "suspicion_breakdown": {
+        "tier_ratio_anomaly": 4
+      },
+      "review_flags": {},
+      "repeat_listings": 12,
+      "lower_bound": 0,
+      "unique_services_normalized": 1416,
+      "clinics": 1,
+      "regions": 0,
+      "price_tiers": {
+        "resident": 1422,
+        "non_resident": 1422
+      }
+    },
+    "vitros": {
+      "rows_after_reshape": 386,
+      "price_available": 386,
+      "price_unavailable": 0,
+      "unavailable_breakdown": {},
+      "suspicious": 3,
+      "suspicion_breakdown": {
+        "junk_service_text": 3
+      },
+      "review_flags": {},
+      "repeat_listings": 93,
+      "lower_bound": 0,
+      "unique_services_normalized": 293,
+      "clinics": 1,
+      "regions": 0,
+      "price_tiers": {
+        "standard": 386
+      }
+    }
+  },
+  "cross_source_duplication": [
+    {
+      "external_source": "vitros",
+      "med24_clinic": "AYA Ona Bola Klinikasi",
+      "med24_region": "г. Ташкент",
+      "external_services": 292,
+      "matched_services": 249,
+      "match_rate": 0.8527,
+      "comparable_prices": 249,
+      "identical_prices": 18,
+      "price_agreement": 0.0723,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "vitros",
+      "med24_clinic": "Vitros Diagnostics",
+      "med24_region": "г. Ташкент",
+      "external_services": 292,
+      "matched_services": 155,
+      "match_rate": 0.5308,
+      "comparable_prices": 155,
+      "identical_prices": 155,
+      "price_agreement": 1.0,
+      "verdict": "same_provider_confirmed"
+    },
+    {
+      "external_source": "vitros",
+      "med24_clinic": "Labnet на Дагестанском",
+      "med24_region": "г. Ташкент",
+      "external_services": 292,
+      "matched_services": 56,
+      "match_rate": 0.1918,
+      "comparable_prices": 56,
+      "identical_prices": 1,
+      "price_agreement": 0.0179,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "vitros",
+      "med24_clinic": "Compass medical",
+      "med24_region": "г. Ташкент",
+      "external_services": 292,
+      "matched_services": 50,
+      "match_rate": 0.1712,
+      "comparable_prices": 50,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "vitros",
+      "med24_clinic": "Agro Pharm Medical Lux",
+      "med24_region": "Андижанская область",
+      "external_services": 292,
+      "matched_services": 47,
+      "match_rate": 0.161,
+      "comparable_prices": 47,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "bmtm",
+      "med24_clinic": "Prime Medical Center",
+      "med24_region": "г. Ташкент",
+      "external_services": 1414,
+      "matched_services": 74,
+      "match_rate": 0.0523,
+      "comparable_prices": 74,
+      "identical_prices": 1,
+      "price_agreement": 0.0135,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "bmtm",
+      "med24_clinic": "Vitamed Medical",
+      "med24_region": "г. Ташкент",
+      "external_services": 1414,
+      "matched_services": 43,
+      "match_rate": 0.0304,
+      "comparable_prices": 43,
+      "identical_prices": 1,
+      "price_agreement": 0.0233,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "bmtm",
+      "med24_clinic": "Medion Clinic 24-7",
+      "med24_region": "г. Ташкент",
+      "external_services": 1414,
+      "matched_services": 39,
+      "match_rate": 0.0276,
+      "comparable_prices": 39,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "bmtm",
+      "med24_clinic": "De Factum Kids",
+      "med24_region": "г. Ташкент",
+      "external_services": 1414,
+      "matched_services": 32,
+      "match_rate": 0.0226,
+      "comparable_prices": 32,
+      "identical_prices": 2,
+      "price_agreement": 0.0625,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "bmtm",
+      "med24_clinic": "CITY MED",
+      "med24_region": "г. Ташкент",
+      "external_services": 1414,
+      "matched_services": 26,
+      "match_rate": 0.0184,
+      "comparable_prices": 26,
+      "identical_prices": 1,
+      "price_agreement": 0.0385,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "mtm",
+      "med24_clinic": "Ixlos Med",
+      "med24_region": "Самаркандская область",
+      "external_services": 361,
+      "matched_services": 21,
+      "match_rate": 0.0582,
+      "comparable_prices": 21,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "mtm",
+      "med24_clinic": "Shox Med Center",
+      "med24_region": "г. Ташкент",
+      "external_services": 361,
+      "matched_services": 18,
+      "match_rate": 0.0499,
+      "comparable_prices": 18,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "mtm",
+      "med24_clinic": "Nora Medical",
+      "med24_region": "г. Ташкент",
+      "external_services": 361,
+      "matched_services": 4,
+      "match_rate": 0.0111,
+      "comparable_prices": 4,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "mtm",
+      "med24_clinic": "Gamma Med",
+      "med24_region": "Самаркандская область",
+      "external_services": 361,
+      "matched_services": 2,
+      "match_rate": 0.0055,
+      "comparable_prices": 2,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    },
+    {
+      "external_source": "mtm",
+      "med24_clinic": "Ipsum Pathology",
+      "med24_region": "г. Ташкент",
+      "external_services": 361,
+      "matched_services": 2,
+      "match_rate": 0.0055,
+      "comparable_prices": 2,
+      "identical_prices": 0,
+      "price_agreement": 0.0,
+      "verdict": "distinct_provider_service_overlap_only"
+    }
+  ],
+  "med24_internal_duplication": {
+    "rows": 105639,
+    "exact_full_row_duplicates": 0,
+    "duplicate_clinic_service_rows": 732,
+    "clinic_service_pairs": 76391,
+    "pairs_with_conflicting_prices": 383,
+    "duplicate_source_record_keys": 55
+  },
+  "excluded_from_primary": [
+    "vitros"
+  ],
+  "unified": {
+    "rows": 109601,
+    "by_source": {
+      "med24": 105639,
+      "bmtm": 2844,
+      "mtm": 732,
+      "vitros": 386
+    },
+    "primary_rows": 76673,
+    "supplementary_rows": 32928,
+    "primary_by_source": {
+      "med24": 76673
+    },
+    "primary_clinics": 319,
+    "primary_regions": 9,
+    "primary_categories": 50,
+    "primary_unique_services": 45267,
+    "primary_price_stats": {
+      "count": 76673.0,
+      "mean": 972086.7945952291,
+      "std": 3759784.669385193,
+      "min": 1000.0,
+      "25%": 85000.0,
+      "50%": 150000.0,
+      "75%": 350000.0,
+      "max": 125000000.0
+    }
+  }
+}

@@ -1,0 +1,4 @@
+method,flag_rate_pct,defined_on_pct,agreement_with_primary_pct,note
+residual_robust_z (primary),2.654405530555012,100.0,100.0,conditions on the service; detects unusual price given what it is
+service_iqr,4.117933723196881,26.765799256505574,96.07699805068226,model-free but undefined for sparse services
+isolation_forest,5.002282658318659,100.0,92.35635557294724,"flags unusual feature combinations, not unusual prices"

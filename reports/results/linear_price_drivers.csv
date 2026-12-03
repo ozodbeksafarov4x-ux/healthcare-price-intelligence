@@ -1,0 +1,41 @@
+feature,coefficient,block,multiplier,direction
+clinic_Saif Pro Face,1.1125832244382212,clinic,3.0422069561282026,increases price
+clinic_Smile Concept,1.0194736642709872,clinic,2.771735516537229,increases price
+category_Пластическая хирургия,0.9269323766241486,category,2.5267461710961134,increases price
+clinic_Mediva клиника эстетической медицины,0.8728642499452126,clinic,2.393757363182479,increases price
+clinic_M BEAUTY THERAPY CLINIC,0.7993753036490343,clinic,2.2241510753588027,increases price
+clinic_Vita Kinesis Neo,0.7987176798093785,clinic,2.2226889014215656,increases price
+pk,0.7676213545140106,service text (TF-IDF),2.1546350406224177,increases price
+attr_n_chars,0.7594391047756308,text shape,2.137077207868023,increases price
+clinic_Turk Med EKU Markazi,0.7569226322379458,clinic,2.131706072754967,increases price
+ pk,0.730883146010228,service text (TF-IDF),2.076914016298284,increases price
+clinic_Saif Optima,0.7168540815752915,clinic,2.047980286862041,increases price
+clinic_DR.VAISOV Laser Aesthetic Dermatology,0.688951479622749,clinic,1.9916261774375228,increases price
+clinic_Tashkent Medical Park,0.6367987726134701,clinic,1.8904195198473652,increases price
+clinic_Ferti-Jin Turk EKU Markazi (Филиал Чиланзар),0.6303141496336596,clinic,1.8782005226003642,increases price
+attr_n_tokens,0.6296110673111611,text shape,1.8768804571265443,increases price
+service_family_массаж/общий,0.6139931000519653,service family,1.8477951177445922,increases price
+service_family_процедура/трансвагинальная,0.6115523998246493,service family,1.8432907029798224,increases price
+service_family_гастроэнтерология/эхинококкоз,0.5946321880138973,service family,1.8123642130709319,increases price
+service_family_хирургия/операции,0.5940270807302572,service family,1.8112678700210292,increases price
+трансвагинальная пункция,0.5899864533799293,service text (TF-IDF),1.8039639776177065,increases price
+clinic_НИИ Акушерства и Гинекологии,-0.9444104782220183,clinic,0.38890877352678765,decreases price
+clinic_Agro Pharm Medical Lux,-0.8635612798639762,clinic,0.4216577639540442,decreases price
+clinic_ASR FARM,-0.8544279324245326,clinic,0.4255265514089227,decreases price
+clinic_Central Cardio Service,-0.7486625594506217,clinic,0.47299873758340716,decreases price
+clinic_Doktor Salimov,-0.7234403403969382,clinic,0.4850805397956789,decreases price
+service_family_косметология/количество,-0.6618610863033124,service family,0.5158903240912578,decreases price
+category_Физиотерапия,-0.6434079951240994,category,0.5254984726580318,decreases price
+clinic_PLATINUM ORTO,-0.6409593166184119,clinic,0.5267868262108774,decreases price
+service_family_лаборатория/забор,-0.6262301572062935,service family,0.5346033776514401,decreases price
+clinic_Intermed Innovation,-0.6138311653407904,clinic,0.5412731845747595,decreases price
+clinic_NAZAR Medical,-0.5458722876388998,clinic,0.579336215052262,decreases price
+service_family_узи/ревизия,-0.5262706081711966,service family,0.590804206601791,decreases price
+ед,-0.5172589378983223,service text (TF-IDF),0.5961524011966881,decreases price
+category_Массаж и мануальная терапия,-0.5026042673849508,category,0.6049531467219716,decreases price
+clinic_Prof Med Vision,-0.49887891880970964,clinic,0.6072110111198976,decreases price
+биопсия шейки,-0.4945300920336787,service text (TF-IDF),0.6098574168329702,decreases price
+clinic_Safo Denn,-0.4929730632706427,clinic,0.6108077220065861,decreases price
+service_family_процедурный кабинет/общее,-0.48819485638475596,service family,0.6137332715441401,decreases price
+service_family_стоматология/анестезия,-0.4867393322498402,service family,0.6146272255612732,decreases price
+clinic_Humo medline,-0.47832110282095686,clinic,0.6198231380663872,decreases price

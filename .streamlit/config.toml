@@ -1,0 +1,16 @@
+# Matches the validated palette used in reports/figures and the landing page.
+[theme]
+primaryColor = "#2a78d6"
+backgroundColor = "#f6f7f9"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#12141a"
+font = "sans serif"
+
+[server]
+headless = true
+# enableCORS is deliberately left at its secure default (true). Setting it to
+# false makes Streamlit send 'Access-Control-Allow-Origin: *' and accept a
+# WebSocket from any origin.
+
+[browser]
+gatherUsageStats = false

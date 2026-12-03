@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Price Intelligence — Uzbekistan</title>
+<meta name="description" content="Expected prices, market ranges and statistical
+  anomaly detection for Uzbek healthcare services, built from 76,673 published
+  price listings across 319 clinics.">
+<style>
+  :root{
+    --bg:#fbfcfd; --panel:#fff; --fg:#0d121c; --muted:#5c6b83; --line:#e3e8ef;
+    --accent:#3538cd; --accent-soft:#eef2ff; --ok:#067647; --warn:#b54708;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0c0e14;--panel:#14171f;--fg:#eaeef6;--muted:#98a5bb;--line:#232833;
+          --accent:#8098f9;--accent-soft:#1a1f38;--ok:#75e0a7;--warn:#fec84b}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+  header{padding:76px 0 52px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent);
+    padding:5px 13px;border-radius:999px;font-size:.76rem;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+  h1{font-size:clamp(2rem,5.2vw,3.1rem);line-height:1.1;letter-spacing:-.03em;
+     margin:0 0 18px;font-weight:760}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:60ch;margin:0 0 30px}
+  .cta{display:flex;gap:11px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:640;
+    font-size:.94rem;text-decoration:none;border:1px solid var(--line);
+    color:var(--fg);background:var(--panel);transition:transform .12s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.42rem;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+  .sec-sub{color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:13px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;
+        padding:18px}
+  .stat .n{font-size:1.72rem;font-weight:720;letter-spacing:-.02em;line-height:1.1}
+  .stat .l{font-size:.79rem;color:var(--muted);margin-top:5px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;
+        padding:21px}
+  .card h3{margin:0 0 7px;font-size:1.02rem;font-weight:680}
+  .card p{margin:0;color:var(--muted);font-size:.91rem}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
+  th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+     font-weight:670}
+  td.num{text-align:right;font-family:var(--mono);font-size:.84rem}
+  tr.best td{background:var(--accent-soft);font-weight:640}
+  .flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+        font-family:var(--mono);font-size:.79rem;color:var(--muted)}
+  .flow span{background:var(--panel);border:1px solid var(--line);padding:6px 11px;
+             border-radius:7px}
+  .flow b{color:var(--accent)}
+  ul.plain{margin:0;padding-left:19px;color:var(--muted);font-size:.93rem}
+  ul.plain li{margin-bottom:7px}
+  ul.plain b{color:var(--fg)}
+  pre{background:var(--panel);border:1px solid var(--line);border-radius:11px;
+      padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.83rem;
+      line-height:1.7}
+  footer{padding:38px 0 58px;color:var(--muted);font-size:.85rem}
+  .warn{background:var(--panel);border-left:3px solid var(--warn);
+        padding:14px 17px;border-radius:0 11px 11px 0;color:var(--muted);
+        font-size:.9rem;margin-top:18px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="eyebrow">Data Science Portfolio Project</div>
+  <h1>Healthcare Price Intelligence &amp; Anomaly Detection</h1>
+  <p class="lede">What should a medical procedure cost in Uzbekistan — and is the
+     price you were quoted unusual? Built from tens of thousands of published
+     clinic price lists, with leakage-resistant validation and honest uncertainty.</p>
+  <div class="cta">
+    <a class="btn primary" href="/miniapp">Try the app</a>
+    <a class="btn" href="/docs">API documentation</a>
+    <a class="btn" href="#method">How it works</a>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>The data</h2>
+  <p class="sec-sub">Scraped from four Uzbek healthcare sources, then cleaned
+     through a reproducible pipeline that preserves every raw value.</p>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="n">76 673</div><div class="l">usable price listings</div></div>
+    <div class="stat"><div class="n">319</div><div class="l">clinics publishing prices</div></div>
+    <div class="stat"><div class="n">9</div><div class="l">regions</div></div>
+    <div class="stat"><div class="n">50</div><div class="l">service categories</div></div>
+    <div class="stat"><div class="n">42 123</div><div class="l">canonical services</div></div>
+  </div>
+  <div class="warn"><b>Coverage is concentrated.</b> Tashkent supplies about 86% of
+    all listings and 278 of the 319 clinics. Regional figures outside Tashkent rest
+    on small samples, and the dataset supports no nationwide claim.</div>
+</div></section>
+
+<section id="method"><div class="wrap">
+  <h2>The central problem</h2>
+  <p class="sec-sub">78% of services in this data appear <em>exactly once</em>. A
+     model that memorises the price of each service string would score well on a
+     random split and be useless in practice, because almost every real query is
+     for something it has never seen.</p>
+  <div class="cols">
+    <div class="card"><h3>Normalization is not the fix</h3>
+      <p>Unicode repair, homoglyph correction, abbreviation unification and
+         attribute-guarded fuzzy clustering reduced the vocabulary by only 6.9%.
+         The sparsity is structural: clinics genuinely publish unique,
+         highly-specific service descriptions.</p></div>
+    <div class="card"><h3>Text is the generalization mechanism</h3>
+      <p>Character n-grams let an unseen name share evidence with every other
+         listing containing <span style="font-family:var(--mono)">МРТ</span> or
+         <span style="font-family:var(--mono)">с контрастом</span>. 79.6% of
+         log-price variance is between services, so the words carry the signal.</p></div>
+    <div class="card"><h3>Hierarchical fallback</h3>
+      <p>Each service is assigned a coarse family (modality + anatomy). Only 18%
+         of listings sit in a service with 10+ observations, but 76% sit in a
+         <em>family</em> with 10+ — that is what makes sparse services priceable.</p></div>
+  </div>
+
+  <h2 style="margin-top:42px">Pipeline</h2>
+  <div class="flow">
+    <span>raw scrape</span><b>→</b><span>cleaning</span><b>→</b>
+    <span>normalization</span><b>→</b><span>canonical IDs</span><b>→</b>
+    <span>features</span><b>→</b><span>baselines</span><b>→</b>
+    <span>models</span><b>→</b><span>conformal intervals</span><b>→</b>
+    <span>anomaly layer</span><b>→</b><span>app</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Leakage-resistant validation</h2>
+  <p class="sec-sub">A random split is reported only as a reference point. Three
+     grouped regimes test what actually matters, and every split is asserted
+     disjoint before any metric is computed.</p>
+  <table>
+    <thead><tr><th>Regime</th><th>Question it answers</th><th>Held out</th></tr></thead>
+    <tbody>
+      <tr><td>random</td><td>Baseline reference — deliberately optimistic</td><td>nothing</td></tr>
+      <tr><td>group&nbsp;by&nbsp;service</td><td>Can it price a service never seen before?</td><td>whole services</td></tr>
+      <tr><td>group&nbsp;by&nbsp;clinic</td><td>Can it price for a clinic never seen before?</td><td>whole clinics</td></tr>
+      <tr><td>group&nbsp;by&nbsp;both</td><td>Strictest: neither shared</td><td>services + clinics</td></tr>
+    </tbody>
+  </table>
+  <div class="warn">The 732 repeat listings and 383 conflicting-price pairs are
+    never split apart, and conflicting prices are never silently resolved by
+    picking one value.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Results</h2>
+  <p class="sec-sub">Live from the trained model. Full comparison in
+     <span style="font-family:var(--mono)">reports/results/model_comparison.csv</span>.</p>
+  <div class="stats" id="perf">
+    <div class="stat"><div class="n">—</div><div class="l">loading…</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Uncertainty and anomalies</h2>
+  <div class="cols">
+    <div class="card"><h3>Split-conformal intervals</h3>
+      <p>Distribution-free coverage with no normality assumption, calibrated on a
+         held-out fold and computed on the log scale so the interval is
+         multiplicative — the natural shape for prices.</p></div>
+    <div class="card"><h3>Robust residual z-scores</h3>
+      <p>Anomalies are deviations from the model's expectation, scaled by a
+         MAD-based estimate of residual spread. Thresholds are calibrated from the
+         empirical distribution, never asserted as a fixed percentage.</p></div>
+    <div class="card"><h3>Service-mix-adjusted clinic profiles</h3>
+      <p>Measured against a <em>clinic-blind</em> twin model, so a cardiac centre
+         is not ranked "expensive" merely for doing cardiac surgery. Reported with
+         bootstrap confidence intervals.</p></div>
+  </div>
+  <div class="warn"><b>What this system does not claim.</b> It measures statistical
+    unusualness relative to listings in this dataset. It cannot determine whether a
+    price is fair or justified. Equipment, specialist seniority, case complexity and
+    what is bundled into a price are not recorded in the source data — and any of
+    them can explain an unusual price.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Run it yourself</h2>
+  <pre>python -m src.cleaning.pipeline    # raw → cleaned unified dataset
+python -m src.matching.pipeline    # normalization + canonical IDs
+python -m src.models.experiments   # model × validation-regime grid
+python train.py                    # fit final model, save artifacts
+python evaluate.py                 # regenerate all reports and figures
+
+streamlit run app/streamlit_app.py           # analyst UI
+uvicorn app.api:app --port 8000              # API + landing + Mini App
+python app/telegram_bot.py                   # Telegram bot</pre>
+</div></section>
+
+<footer><div class="wrap">
+  Built from publicly published price lists. Estimates describe listed prices, not
+  amounts actually paid, and are not medical or financial advice.
+</div></footer>
+
+<script>
+fetch('/meta').then(r => r.json()).then(m => {
+  const md = m.model || {};
+  const uzs = v => v == null ? '—'
+    : Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ');
+  document.getElementById('perf').innerHTML = `
+    <div class="stat"><div class="n">${uzs(md.test_mae)}</div>
+      <div class="l">MAE (UZS), unseen services</div></div>
+    <div class="stat"><div class="n">${uzs(md.test_median_ae)}</div>
+      <div class="l">median absolute error (UZS)</div></div>
+    <div class="stat"><div class="n">${(md.test_r2 ?? 0).toFixed(3)}</div>
+      <div class="l">R² on held-out test</div></div>
+    <div class="stat"><div class="n">${(md.interval_empirical ?? 0).toFixed(0)}%</div>
+      <div class="l">interval coverage (target ${((md.interval_nominal ?? 0) * 100).toFixed(0)}%)</div></div>
+    <div class="stat"><div class="n" style="font-size:1.15rem">${md.name ?? '—'}</div>
+      <div class="l">selected model</div></div>`;
+}).catch(() => {
+  document.getElementById('perf').innerHTML =
+    '<div class="stat"><div class="n">—</div><div class="l">API not running</div></div>';
+});
+</script>
+</body>
+</html>

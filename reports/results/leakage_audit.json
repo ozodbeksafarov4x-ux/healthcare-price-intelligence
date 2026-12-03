@@ -1,0 +1,50 @@
+[
+  {
+    "split": "random",
+    "scenario": "baseline_leaky",
+    "n_train": 61338,
+    "n_test": 15335,
+    "test_fraction": 0.2,
+    "shared_services": 4896,
+    "shared_clinics": 281,
+    "shared_clinic_service_pairs": 209,
+    "pct_test_services_unseen": 57.44,
+    "pct_test_clinics_unseen": 1.4
+  },
+  {
+    "split": "group_service",
+    "scenario": "unseen_service",
+    "n_train": 61336,
+    "n_test": 15337,
+    "test_fraction": 0.2,
+    "shared_services": 0,
+    "shared_clinics": 285,
+    "shared_clinic_service_pairs": 0,
+    "pct_test_services_unseen": 100.0,
+    "pct_test_clinics_unseen": 0.35
+  },
+  {
+    "split": "group_clinic",
+    "scenario": "unseen_clinic",
+    "n_train": 60282,
+    "n_test": 16391,
+    "test_fraction": 0.2138,
+    "shared_services": 5194,
+    "shared_clinics": 0,
+    "shared_clinic_service_pairs": 0,
+    "pct_test_services_unseen": 57.13,
+    "pct_test_clinics_unseen": 100.0
+  },
+  {
+    "split": "group_both",
+    "scenario": "unseen_service_and_clinic",
+    "n_train": 43679,
+    "n_test": 4642,
+    "test_fraction": 0.0961,
+    "shared_services": 0,
+    "shared_clinics": 0,
+    "shared_clinic_service_pairs": 0,
+    "pct_test_services_unseen": 100.0,
+    "pct_test_clinics_unseen": 100.0
+  }
+]

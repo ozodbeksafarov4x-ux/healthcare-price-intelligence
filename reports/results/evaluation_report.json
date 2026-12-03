@@ -1,0 +1,447 @@
+{
+  "model": "ridge_text_strong",
+  "test_rows": 15333,
+  "scale_metrics": {
+    "mae": 514090.6586969451,
+    "rmse": 3441876.895919415,
+    "r2": 0.2002091042888735,
+    "median_ae": 41662.46352423662,
+    "smape": 37.75462848698001,
+    "n": 15333
+  },
+  "log_metrics": {
+    "log_mae": 0.4086436062938223,
+    "log_rmse": 0.5998147154002985,
+    "within_1.25x": 41.92917237331246,
+    "within_1.5x": 64.71662427444075,
+    "within_2x": 83.42790060653492
+  },
+  "interval_calibration": [
+    {
+      "nominal": 0.5,
+      "empirical": 49.65760125220113,
+      "median_width_ratio": 1.6633584213385963
+    },
+    {
+      "nominal": 0.6,
+      "empirical": 59.994782495271636,
+      "median_width_ratio": 1.9141742922091904
+    },
+    {
+      "nominal": 0.7,
+      "empirical": 69.41890041087849,
+      "median_width_ratio": 2.2900647302226087
+    },
+    {
+      "nominal": 0.8,
+      "empirical": 80.00391312854627,
+      "median_width_ratio": 2.955461848496202
+    },
+    {
+      "nominal": 0.9,
+      "empirical": 90.06065349246722,
+      "median_width_ratio": 4.765809055605259
+    },
+    {
+      "nominal": 0.95,
+      "empirical": 95.2194612926368,
+      "median_width_ratio": 8.12334470618412
+    }
+  ],
+  "anomaly_comparison": [
+    {
+      "method": "residual_robust_z (primary)",
+      "flag_rate_pct": 2.654405530555012,
+      "defined_on_pct": 100.0,
+      "agreement_with_primary_pct": 100.0,
+      "note": "conditions on the service; detects unusual price given what it is"
+    },
+    {
+      "method": "service_iqr",
+      "flag_rate_pct": 4.117933723196881,
+      "defined_on_pct": 26.765799256505574,
+      "agreement_with_primary_pct": 96.07699805068226,
+      "note": "model-free but undefined for sparse services"
+    },
+    {
+      "method": "isolation_forest",
+      "flag_rate_pct": 5.002282658318659,
+      "defined_on_pct": 100.0,
+      "agreement_with_primary_pct": 92.35635557294724,
+      "note": "flags unusual feature combinations, not unusual prices"
+    }
+  ],
+  "anomaly_label_distribution": {
+    "typical": 13776,
+    "somewhat_unusual": 1150,
+    "unusual": 324,
+    "highly_unusual": 83
+  },
+  "feature_importance": [
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "service text (TF-IDF)",
+      "n_features": 127215,
+      "mae_increase": 533806.7902021611,
+      "mae_increase_std": 13502.961888243844,
+      "pct_increase": 103.35103599256843
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "clinic",
+      "n_features": 280,
+      "mae_increase": 73926.77912782111,
+      "mae_increase_std": 3457.2696008824955,
+      "pct_increase": 14.313061112543272
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "category",
+      "n_features": 49,
+      "mae_increase": 65851.21936471284,
+      "mae_increase_std": 4201.528880161607,
+      "pct_increase": 12.749541346485113
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "service family",
+      "n_features": 2294,
+      "mae_increase": 22962.398417912947,
+      "mae_increase_std": 774.9384844523246,
+      "pct_increase": 4.445780212849398
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "medical attributes",
+      "n_features": 27,
+      "mae_increase": 21837.93972943535,
+      "mae_increase_std": 2124.785423120538,
+      "pct_increase": 4.228072284591325
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "group",
+      "n_features": 2,
+      "mae_increase": 11691.313197524325,
+      "mae_increase_std": 3469.6103556722946,
+      "pct_increase": 2.263570552596607
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "frequency encodings",
+      "n_features": 4,
+      "mae_increase": 10505.327268315034,
+      "mae_increase_std": 1046.738950776262,
+      "pct_increase": 2.033950254192443
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "region",
+      "n_features": 9,
+      "mae_increase": 9542.747249534916,
+      "mae_increase_std": 666.1073892953304,
+      "pct_increase": 1.847583868465137
+    },
+    {
+      "baseline_mae": 516498.73179843597,
+      "block": "text shape",
+      "n_features": 4,
+      "mae_increase": 2886.647013413293,
+      "mae_increase_std": 2485.30505333872,
+      "pct_increase": 0.5588875317006217
+    }
+  ],
+  "shap_importance": [],
+  "linear_price_drivers": [
+    {
+      "feature": "clinic_Saif Pro Face",
+      "coefficient": 1.1125832244382212,
+      "block": "clinic",
+      "multiplier": 3.0422069561282026,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Smile Concept",
+      "coefficient": 1.0194736642709872,
+      "block": "clinic",
+      "multiplier": 2.771735516537229,
+      "direction": "increases price"
+    },
+    {
+      "feature": "category_Пластическая хирургия",
+      "coefficient": 0.9269323766241486,
+      "block": "category",
+      "multiplier": 2.5267461710961134,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Mediva клиника эстетической медицины",
+      "coefficient": 0.8728642499452126,
+      "block": "clinic",
+      "multiplier": 2.393757363182479,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_M BEAUTY THERAPY CLINIC",
+      "coefficient": 0.7993753036490343,
+      "block": "clinic",
+      "multiplier": 2.2241510753588027,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Vita Kinesis Neo",
+      "coefficient": 0.7987176798093785,
+      "block": "clinic",
+      "multiplier": 2.2226889014215656,
+      "direction": "increases price"
+    },
+    {
+      "feature": "pk",
+      "coefficient": 0.7676213545140106,
+      "block": "service text (TF-IDF)",
+      "multiplier": 2.1546350406224177,
+      "direction": "increases price"
+    },
+    {
+      "feature": "attr_n_chars",
+      "coefficient": 0.7594391047756308,
+      "block": "text shape",
+      "multiplier": 2.137077207868023,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Turk Med EKU Markazi",
+      "coefficient": 0.7569226322379458,
+      "block": "clinic",
+      "multiplier": 2.131706072754967,
+      "direction": "increases price"
+    },
+    {
+      "feature": " pk",
+      "coefficient": 0.730883146010228,
+      "block": "service text (TF-IDF)",
+      "multiplier": 2.076914016298284,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Saif Optima",
+      "coefficient": 0.7168540815752915,
+      "block": "clinic",
+      "multiplier": 2.047980286862041,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_DR.VAISOV Laser Aesthetic Dermatology",
+      "coefficient": 0.688951479622749,
+      "block": "clinic",
+      "multiplier": 1.9916261774375228,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Tashkent Medical Park",
+      "coefficient": 0.6367987726134701,
+      "block": "clinic",
+      "multiplier": 1.8904195198473652,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_Ferti-Jin Turk EKU Markazi (Филиал Чиланзар)",
+      "coefficient": 0.6303141496336596,
+      "block": "clinic",
+      "multiplier": 1.8782005226003642,
+      "direction": "increases price"
+    },
+    {
+      "feature": "attr_n_tokens",
+      "coefficient": 0.6296110673111611,
+      "block": "text shape",
+      "multiplier": 1.8768804571265443,
+      "direction": "increases price"
+    },
+    {
+      "feature": "service_family_массаж/общий",
+      "coefficient": 0.6139931000519653,
+      "block": "service family",
+      "multiplier": 1.8477951177445922,
+      "direction": "increases price"
+    },
+    {
+      "feature": "service_family_процедура/трансвагинальная",
+      "coefficient": 0.6115523998246493,
+      "block": "service family",
+      "multiplier": 1.8432907029798224,
+      "direction": "increases price"
+    },
+    {
+      "feature": "service_family_гастроэнтерология/эхинококкоз",
+      "coefficient": 0.5946321880138973,
+      "block": "service family",
+      "multiplier": 1.8123642130709319,
+      "direction": "increases price"
+    },
+    {
+      "feature": "service_family_хирургия/операции",
+      "coefficient": 0.5940270807302572,
+      "block": "service family",
+      "multiplier": 1.8112678700210292,
+      "direction": "increases price"
+    },
+    {
+      "feature": "трансвагинальная пункция",
+      "coefficient": 0.5899864533799293,
+      "block": "service text (TF-IDF)",
+      "multiplier": 1.8039639776177065,
+      "direction": "increases price"
+    },
+    {
+      "feature": "clinic_НИИ Акушерства и Гинекологии",
+      "coefficient": -0.9444104782220183,
+      "block": "clinic",
+      "multiplier": 0.38890877352678765,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Agro Pharm Medical Lux",
+      "coefficient": -0.8635612798639762,
+      "block": "clinic",
+      "multiplier": 0.4216577639540442,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_ASR FARM",
+      "coefficient": -0.8544279324245326,
+      "block": "clinic",
+      "multiplier": 0.4255265514089227,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Central Cardio Service",
+      "coefficient": -0.7486625594506217,
+      "block": "clinic",
+      "multiplier": 0.47299873758340716,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Doktor Salimov",
+      "coefficient": -0.7234403403969382,
+      "block": "clinic",
+      "multiplier": 0.4850805397956789,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "service_family_косметология/количество",
+      "coefficient": -0.6618610863033124,
+      "block": "service family",
+      "multiplier": 0.5158903240912578,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "category_Физиотерапия",
+      "coefficient": -0.6434079951240994,
+      "block": "category",
+      "multiplier": 0.5254984726580318,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_PLATINUM ORTO",
+      "coefficient": -0.6409593166184119,
+      "block": "clinic",
+      "multiplier": 0.5267868262108774,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "service_family_лаборатория/забор",
+      "coefficient": -0.6262301572062935,
+      "block": "service family",
+      "multiplier": 0.5346033776514401,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Intermed Innovation",
+      "coefficient": -0.6138311653407904,
+      "block": "clinic",
+      "multiplier": 0.5412731845747595,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_NAZAR Medical",
+      "coefficient": -0.5458722876388998,
+      "block": "clinic",
+      "multiplier": 0.579336215052262,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "service_family_узи/ревизия",
+      "coefficient": -0.5262706081711966,
+      "block": "service family",
+      "multiplier": 0.590804206601791,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "ед",
+      "coefficient": -0.5172589378983223,
+      "block": "service text (TF-IDF)",
+      "multiplier": 0.5961524011966881,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "category_Массаж и мануальная терапия",
+      "coefficient": -0.5026042673849508,
+      "block": "category",
+      "multiplier": 0.6049531467219716,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Prof Med Vision",
+      "coefficient": -0.49887891880970964,
+      "block": "clinic",
+      "multiplier": 0.6072110111198976,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "биопсия шейки",
+      "coefficient": -0.4945300920336787,
+      "block": "service text (TF-IDF)",
+      "multiplier": 0.6098574168329702,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Safo Denn",
+      "coefficient": -0.4929730632706427,
+      "block": "clinic",
+      "multiplier": 0.6108077220065861,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "service_family_процедурный кабинет/общее",
+      "coefficient": -0.48819485638475596,
+      "block": "service family",
+      "multiplier": 0.6137332715441401,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "service_family_стоматология/анестезия",
+      "coefficient": -0.4867393322498402,
+      "block": "service family",
+      "multiplier": 0.6146272255612732,
+      "direction": "decreases price"
+    },
+    {
+      "feature": "clinic_Humo medline",
+      "coefficient": -0.47832110282095686,
+      "block": "clinic",
+      "multiplier": 0.6198231380663872,
+      "direction": "decreases price"
+    }
+  ],
+  "figures": [
+    "actual_vs_predicted.png",
+    "feature_importance.png",
+    "interval_calibration.png",
+    "model_comparison.png",
+    "price_distribution.png",
+    "regions.png",
+    "residuals.png",
+    "service_sparsity.png"
+  ]
+}
