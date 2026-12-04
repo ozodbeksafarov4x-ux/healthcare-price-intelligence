@@ -36,6 +36,10 @@ every real query is for a service it has never seen.
 | BMTM | Paediatric/surgical provider, price tiers | 2,844 | 0 (supplementary) |
 | Vitros | Laboratory list | 386 | 0 (duplicate — see below) |
 
+Each source was collected with its own scraper in [`scrapers/`](scrapers/) (July–August 2026):
+the Med24 JSON API through `requests` with a thread pool, and the MTM, BMTM and
+Vitros price pages through Selenium and BeautifulSoup.
+
 **Primary modelling dataset: 76,673 listings** ·
 319 clinics · 9 regions ·
 50 categories · 42,123 canonical services ·
@@ -374,6 +378,7 @@ healthcare-price-intelligence/
 ├── train.py                  fit final model, save all artifacts
 ├── evaluate.py               reproduce every table and figure
 ├── make_readme.py            regenerate this file from computed results
+├── scrapers/                 one notebook per source (requests, Selenium)
 ├── data/{raw,interim,processed}/
 ├── src/
 │   ├── config.py             paths, cleaning thresholds, schema
@@ -430,6 +435,7 @@ python app/telegram_bot.py
 ## Data availability
 
 Raw scraped datasets are **not** committed. `data/raw/` is gitignored and the
-pipeline reproduces every derived artifact from it. The schema, all
-preprocessing code and the full reporting stack are included, so the
-methodology is fully inspectable without redistributing the source data.
+pipeline reproduces every derived artifact from it. The scrapers that collected
+the data (`scrapers/`), the schema, all preprocessing code and the full
+reporting stack are included, so the methodology is fully inspectable without
+redistributing the source data.

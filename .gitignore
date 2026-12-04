@@ -5,6 +5,9 @@ data/interim/*
 !data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+# Scraper output is raw data too
+scrapers/*.csv
+scrapers/*.xlsx
 
 # The committed demo sample IS tracked - it is what the public deployment
 # serves. See make_demo_data.py for how it is built and why it is uniform.
